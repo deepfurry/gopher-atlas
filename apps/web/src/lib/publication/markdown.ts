@@ -43,5 +43,13 @@ export async function renderMarkdown(source: string) {
     throw new Error('public_markdown_invalid');
   // No fileURL/image service config: controlled URLs remain ordinary img elements,
   // with authored alt text. Rendering never fetches an image or an external source.
-  return (await processor).render(source);
+  const rendered = await (await processor).render(source);
+  // KaTeX's successful render has this wrapper. Escaped source, code spans,
+  // code fences and error fallbacks do not need its stylesheet.
+  return {
+    ...rendered,
+    hasMath: rendered.code.includes('<span class="katex">'),
+  };
 }
+
+export type RenderedMarkdown = Awaited<ReturnType<typeof renderMarkdown>>;

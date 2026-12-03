@@ -44,6 +44,7 @@ const pageDocument = (path) =>
   new JSDOM(read(path === '/' ? 'index.html' : `${path.slice(1)}index.html`))
     .window.document;
 for (const file of [
+  '_headers',
   'favicon.svg',
   'favicon-32.png',
   'favicon.ico',
@@ -94,6 +95,42 @@ const aliases = [
 allPaths.push(...aliases.map((path) => '/en' + path));
 for (const path of allPaths) {
   const doc = pageDocument(path);
+  const css = Array.from(doc.head.querySelectorAll('link[rel=stylesheet]'))
+    .map((link) => read(link.getAttribute('href').slice(1)))
+    .join('\n');
+  const home = path === '/' || path === '/en/';
+  const preloads = Array.from(doc.head.querySelectorAll('link[as=font]'));
+  assert.deepEqual(
+    preloads.map((link) => link.getAttribute('href').split('.')[0]),
+    [
+      '/_astro/ibm-plex-sans-latin-wght-normal',
+      ...(home ? ['/_astro/ibm-plex-mono-latin-400-normal'] : []),
+    ],
+    `Critical fonts: ${path}`,
+  );
+  for (const link of preloads) {
+    const href = link.getAttribute('href');
+    assert.equal(link.rel, 'preload');
+    assert.equal(link.type, 'font/woff2');
+    assert.equal(link.crossOrigin, '');
+    assert(css.includes(`url(${href})`) && existsSync(`${out}${href}`));
+  }
+  const katex = doc.head.querySelector('style[data-katex]');
+  assert.equal(Boolean(katex), Boolean(doc.querySelector('.katex')), path);
+  assert(!css.includes('KaTeX_'), `Global KaTeX CSS: ${path}`);
+  if (katex) {
+    const fonts = [
+      ...katex.textContent.matchAll(/url\((\/_astro\/[^)]+\.woff2)\)/g),
+    ];
+    assert(katex.textContent.includes('.katex-mathml'));
+    assert(
+      fonts.length && fonts.every(([, href]) => existsSync(`${out}${href}`)),
+    );
+  }
+  if (path === '/notes/go/fixture-note/') {
+    assert(doc.querySelector('.katex-mathml math'));
+    assert(doc.querySelector('.katex-error')?.textContent.includes('\\frac{'));
+  }
   assert(
     doc.querySelector(
       'link[rel=icon][href="/favicon.svg"][type="image/svg+xml"]',

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import plexSans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import katexStyles from 'katex/dist/katex.min.css?inline';
 import * as stylex from '@stylexjs/stylex';
 import { layout as s } from '../styles/layout.stylex';
 import Icon from '../components/Icon.astro';
@@ -30,6 +33,7 @@ interface Props {
   searchIndex?: boolean;
   noindex?: boolean;
   home?: boolean;
+  hasMath?: boolean;
 }
 const {
   title,
@@ -50,6 +54,7 @@ const {
   searchIndex = false,
   noindex = false,
   home = false,
+  hasMath = false,
 } = Astro.props;
 const t = words[locale],
   canonical = new URL(path, Astro.site);
@@ -91,6 +96,24 @@ const year = new Date().getFullYear();
       name="viewport"
       content="width=device-width, initial-scale=1"
     />
+    <link
+      rel="preload"
+      href={plexSans}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {
+      home && (
+        <link
+          rel="preload"
+          href={plexMono}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
     <meta name="description" content={description} /><title>
       {title} · GopherAtlas
     </title>
@@ -183,6 +206,7 @@ const year = new Date().getFullYear();
       title="GopherAtlas"
       href="/rss.xml"
     />
+    {hasMath && <style is:inline data-katex set:html={katexStyles} />}
     <script is:inline>
       try {
         document.documentElement.dataset.theme =
@@ -192,6 +216,14 @@ const year = new Date().getFullYear();
       } catch {
         /* Optional theme preference. */
       }
+      addEventListener(
+        'pagereveal',
+        (event) => {
+          if (event.viewTransition)
+            document.documentElement.dataset.pageTransition = '';
+        },
+        { once: true },
+      );
     </script>
   </head>
   <body class:list={{ 'home-page': home }}>
@@ -327,8 +359,8 @@ const year = new Date().getFullYear();
       import { mountChrome } from '../lib/chrome';
       mountChrome();
       if (import.meta.env.DEV) import('virtual:stylex:css-only');
-      import { mountMotion } from '../lib/motion';
-      mountMotion();
+      import { mountHeroScrollHint } from '../lib/motion';
+      mountHeroScrollHint();
     </script>
   </body>
 </html>

@@ -1,9 +1,9 @@
 ---
-import { renderMarkdown } from '../lib/publication/markdown';
+import type { RenderedMarkdown } from '../lib/publication/markdown';
 interface Props {
-  source: string;
+  rendered: RenderedMarkdown;
 }
-const rendered = await renderMarkdown(Astro.props.source);
+const { rendered } = Astro.props;
 ---
 
 <div class="markdown" set:html={rendered.code} />

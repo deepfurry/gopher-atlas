@@ -59,6 +59,10 @@ const tags = item.tagIds.map((id) => {
     return { ...tag, ...taxonomyText(tag, locale) };
   }),
   rendered = await renderMarkdown(item.bodyMarkdown);
+const bio =
+  !unavailable && item.type !== 'topic' && author.bioMarkdown
+    ? await renderMarkdown(author.bioMarkdown)
+    : undefined;
 const topics =
   item.type === 'curated_article'
     ? (p.contentByType.get('topic') ?? []).filter((topic) =>
@@ -119,6 +123,7 @@ const contentFamily =
     item.type !== 'post' &&
     (locale === 'zh' || bilingual)}
   noindex={Boolean(preview) || unavailable}
+  hasMath={!unavailable && (rendered.hasMath || bio?.hasMath)}
 >
   {
     preview && (
@@ -140,6 +145,7 @@ const contentFamily =
       <TopicBody
         item={item}
         publication={p}
+        rendered={rendered}
         entries={preview?.entries}
         locale={locale}
       />
@@ -351,9 +357,7 @@ const contentFamily =
               <a href={localized(`/authors/${author.slug}/`, locale)}>
                 {author.displayName}
               </a>
-              {author.bioMarkdown && (
-                <MarkdownBody source={author.bioMarkdown} />
-              )}
+              {bio && <MarkdownBody rendered={bio} />}
             </aside>
           </div>
         </article>

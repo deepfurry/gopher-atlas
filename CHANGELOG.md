@@ -1,5 +1,13 @@
 # Changelog
 
+## Public font loading and visual stability (2026-12-03)
+
+- Preload variable IBM Plex Sans and the homepage's Plex Mono, and cache hashed
+  WOFF2 assets immutably.
+- Keep Hero text visible during its first-paint rise and the Header stable
+  during the native page crossfade.
+- Include KaTeX CSS only on pages with rendered formulas.
+
 ## Display-math validation (2026-10-26)
 
 - Avoid a false Setext H1 for an independent equation `=` inside closed display

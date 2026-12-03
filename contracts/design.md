@@ -61,17 +61,18 @@ published data, route, safety and editorial semantics stay unchanged.
   Honor safe areas and reserve separate space above it for Toast. Only hide the
   document scrollbar visually; native wheel/touch/keyboard scrolling stays intact.
   Internal listboxes, code, tables and TOCs use thin, visible scrollbars.
-- Motion mini enhances initial header/Hero copy and user-driven list, Select and
-  ScrollDock changes. Interaction transitions last 160–200 ms and move 0–4 px;
-  homepage sibling groups enter over 1.2 s (up to 550 ms / 11 px per group), with
-  no simultaneous parent entrance. Only the scroll hint arrow pulses 3 px / 2.6 s
-  after entrance, paused outside Hero and disabled for reduced motion. Apply new state immediately, cancel
-  obsolete work and restore CSS when animation ends. Closing overlays become
+- CSS moves the homepage Hero's sibling groups into place from first paint, with
+  fully opaque copy and no Header movement. Motion mini handles user-driven list,
+  Select and ScrollDock changes over 160–200 ms and 0–4 px. Only the scroll hint
+  arrow pulses 3 px / 2.6 s, paused outside the Hero and disabled for reduced
+  motion. Apply new state immediately, cancel obsolete work and restore CSS
+  when animation ends. Closing overlays become
   inert immediately. Content stays readable without JS; reduced motion settles
   active animations and skips new ones. Never add repeated scroll reveals.
-- Native same-origin cross-document View Transitions may crossfade for 180 ms
-  when motion is allowed; unsupported browsers keep ordinary navigation. No
-  ClientRouter, client route interception or replacement of history/scroll semantics.
+- Native same-origin cross-document View Transitions may crossfade the page for
+  180 ms when motion is allowed. The incoming Header stays above the fade, and
+  an incoming homepage skips its Hero entrance. Unsupported browsers keep
+  ordinary navigation. Client history and scroll semantics remain native.
 - Same-document theme changes may reveal the new theme from the button center
   for 420 ms. Scope snapshot animation/stacking overrides to the temporary theme
   transition marker; preserve cross-document fades. Unsupported APIs, reduced

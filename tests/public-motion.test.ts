@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createMotionScope, mountMotion } from '../apps/web/src/lib/motion';
+import {
+  createMotionScope,
+  mountHeroScrollHint,
+} from '../apps/web/src/lib/motion';
 import { mountSelect } from '../apps/web/src/lib/explorer';
 
 let preference: EventTarget & { matches: boolean };
@@ -44,7 +47,7 @@ function heroSetup() {
       disconnect = disconnect;
     },
   );
-  const dispose = mountMotion();
+  const dispose = mountHeroScrollHint()!;
   const hero = document.querySelector<HTMLElement>('.home-hero')!;
   const visibility = (isIntersecting: boolean) =>
     intersect(
@@ -53,90 +56,47 @@ function heroSetup() {
     );
   return { hero, dispose, disconnect, visibility };
 }
-it('stages only independent Hero groups over 1.2s and starts the arrow after entrance, pausing offscreen and across bfcache', async () => {
+it('runs only the scroll hint while the Hero is visible, and resumes on pageshow', () => {
   const { hero, dispose, disconnect, visibility } = heroSetup();
-  expect(new Set(native.map((animation) => animation.target)).size).toBe(8);
-  expect(
-    native.some((animation) =>
-      animation.target.matches('.header-inner,[data-hero-copy],.icon'),
-    ),
-  ).toBe(false);
-  const stages = native.filter((_, index) => index % 2 === 0);
-  expect(
-    stages.map((animation) => [
-      animation.timing.delay,
-      animation.timing.duration,
-    ]),
-  ).toEqual([
-    [0, 380],
-    [90, 380],
-    [90, 380],
-    [160, 450],
-    [300, 550],
-    [460, 470],
-    [620, 450],
-    [780, 420],
-  ]);
+  expect(native).toHaveLength(0);
   visibility(true);
-  expect(hero.dataset.scrollActive).toBe('false');
-  for (const animation of native) animation.onfinish?.();
-  await vi.waitFor(() => expect(hero.dataset.scrollActive).toBe('true'));
+  expect(hero.dataset.scrollActive).toBe('true');
   visibility(false);
   expect(hero.dataset.scrollActive).toBe('false');
   visibility(true);
-  const count = native.length;
   window.dispatchEvent(new Event('pagehide'));
   expect(hero.dataset.scrollActive).toBe('false');
   window.dispatchEvent(new Event('pageshow'));
   expect(hero.dataset.scrollActive).toBe('true');
-  expect(native).toHaveLength(count);
-  preference.matches = true;
-  preference.dispatchEvent(new Event('change'));
-  expect(hero.dataset.scrollActive).toBe('false');
+  expect(native).toHaveLength(0);
   dispose();
   expect(disconnect).toHaveBeenCalledOnce();
-  expect(hero.dataset.scrollReady).toBeUndefined();
+  expect(hero.dataset.scrollActive).toBeUndefined();
 });
-it('reduced motion suppresses animation and a missing animation API leaves Hero content readable', () => {
+
+it('updates the scroll hint when reduced motion changes', () => {
   preference.matches = true;
-  const reduced = heroSetup();
-  reduced.visibility(true);
-  expect(native).toHaveLength(0);
-  expect(reduced.hero.dataset.scrollActive).toBe('false');
-  expect(
-    [...document.querySelectorAll<HTMLElement>('[data-hero-copy] > *')].every(
-      (el) => !el.style.opacity && !el.style.transform,
-    ),
-  ).toBe(true);
-  reduced.dispose();
+  const { hero, dispose, visibility } = heroSetup();
+  visibility(true);
+  expect(hero.dataset.scrollActive).toBe('false');
   preference.matches = false;
-  Element.prototype.animate =
-    undefined as unknown as typeof Element.prototype.animate;
-  const unsupported = heroSetup();
-  expect(unsupported.hero.dataset.scrollReady).toBe('true');
+  preference.dispatchEvent(new Event('change'));
+  expect(hero.dataset.scrollActive).toBe('true');
   expect(native).toHaveLength(0);
-  unsupported.dispose();
-});
-it('keyboard interaction settles a pending Hero entrance immediately without affecting non-home navigation timing', () => {
-  const { hero, dispose } = heroSetup();
-  document
-    .querySelector('[data-hero-actions]')!
-    .dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-  expect(hero.dataset.scrollReady).toBe('true');
-  expect(
-    native.every((animation) => animation.cancel.mock.calls.length > 0),
-  ).toBe(true);
   dispose();
-  native.length = 0;
-  document.body.innerHTML = '<div class="header-inner"><a>Brand</a></div>';
-  const stop = mountMotion();
-  expect(
-    native.every(
-      (animation) =>
-        animation.timing.delay === 0 && animation.timing.duration === 320,
-    ),
-  ).toBe(true);
-  stop();
+});
+
+it('leaves the Header and Hero visible without JavaScript entrance animations', () => {
+  document.body.innerHTML =
+    '<header class="header-inner"><a>Brand</a></header>';
+  expect(mountHeroScrollHint()).toBeUndefined();
+  vi.stubGlobal('IntersectionObserver', undefined);
+  document.body.innerHTML +=
+    '<section class="home-hero"><h1>Title</h1></section>';
+  expect(mountHeroScrollHint()).toBeUndefined();
+  expect(native).toHaveLength(0);
+  expect(document.querySelector('header')?.style.opacity).toBe('');
+  expect(document.querySelector('h1')?.style.opacity).toBe('');
 });
 afterEach(() => {
   window.dispatchEvent(new Event('pagehide'));

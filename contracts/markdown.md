@@ -12,8 +12,10 @@ Never enable `rehype-raw` or an executable content pipeline.
 Shared `remark-math` syntax and the shared `rehype-katex` adapter give Admin and
 Public the same formula semantics. Public emits HTML + MathML at build time;
 only Admin runs the renderer in its preview. Both bundle matching KaTeX CSS/fonts
-locally. Code spans/fences, including a `math` fence, remain code. Unmatched `$5`
-and adjacent prices such as `$5 and $10` remain text; escape currency as `\$5`
+locally. Public includes the stylesheet in the document head when the rendered
+Markdown contains a successful formula. Code spans/fences, including a `math`
+fence, remain code. Unmatched `$5` and adjacent prices such as `$5 and $10`
+remain text; escape currency as `\$5`
 when mixed with formulas to resolve dollar-delimiter ambiguity. Source is unchanged.
 
 KaTeX uses `trust: false`, bounded macro expansion (1000) and sizes (20 em), with

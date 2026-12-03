@@ -52,3 +52,13 @@ Motion mini to cancellable state transitions. The Public design contract now
 defines one focus edge for input/Select controls and a proportional ScrollDock
 with native scrolling. Native cross-document View Transitions are a CSS-only,
 reduced-motion-aware enhancement; no client router or architecture change is needed.
+
+## Font loading and visual stability (2026-12-03)
+
+Use one preloaded Latin variable Sans for the existing 400–600 weights and retain
+static Latin Mono 400. Vite hashes the font URLs used by both preload and CSS.
+Workers serves the hashed WOFF2 assets with immutable caching. Public includes the
+Vite-processed KaTeX stylesheet in the head only for rendered math. The homepage
+keeps a first-paint CSS rise without fading text, and native navigation displays
+the incoming Header above the page fade. The same-document theme reveal keeps
+the Header in its root snapshot.

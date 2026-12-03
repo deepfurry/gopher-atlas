@@ -53,9 +53,10 @@ Geist font distribution.
 
 ## Current Public assets
 
-Public uses [IBM Plex](https://github.com/IBM/plex) Sans Latin 400/500/600 and
-Mono Latin 400, distributed by @fontsource 5.3.0 and self-hosted as WOFF2 with
-font-display: swap. Its [SIL OFL 1.1](../apps/web/public/licenses/IBM-Plex-OFL.txt)
+Public uses [IBM Plex](https://github.com/IBM/plex) variable Sans Latin for weights
+400–600 and static Mono Latin 400, from `@fontsource-variable/ibm-plex-sans` and
+`@fontsource/ibm-plex-mono` 5.3.0. Both are self-hosted as WOFF2. The
+[SIL OFL 1.1](../apps/web/public/licenses/IBM-Plex-OFL.txt)
 ships in Public output. No remote font service or CJK font download is used.
 
 Regular SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core) 2.1.1

@@ -25,9 +25,10 @@ virtual stylesheet/HMR import is stripped from static builds.
 | Accent     | #8495a6 | #657a8c |
 | Separator  | #30353a | #d5d8d8 |
 
-IBM Plex Sans Latin 400/500/600 and Mono Latin 400 are bundled locally as WOFF2
-with swap; Chinese uses system fonts. Icon.astro selects trusted static Phosphor
-Regular SVGs. Neither fonts nor icons need a remote request or hydration.
+One IBM Plex Sans Latin variable WOFF2 covers weights 400–600 and is preloaded
+on every page. IBM Plex Mono Latin 400 is preloaded on the homepage for the Hero
+labels. Both use `swap`; Chinese uses system fonts. Icon.astro selects trusted
+static Phosphor Regular SVGs.
 
 The 1200 px shell and 28/72 editorial grid stack below 768 px. The black Hero
 uses the original AVIF without recompression; contain and a mobile image frame
@@ -82,23 +83,20 @@ Normal Astro dev does not generate the complete Pagefind index. Validate Search
 with `pnpm --filter @gopheratlas/web preview` after the fixture build in `make check`;
 an unavailable index in dev alone is not a production search failure.
 
-Homepage entrance uses independent sibling groups, inspired by the grouping and
-cubic-bezier(0.4,0,0.2,1) easing of [DeepFurry](https://github.com/deepfurry/website/blob/main/src/styles/global.css):
-brand 0/380 ms, desktop nav or mobile controls 90/380 ms, eyebrow 160/450 ms,
-H1 300/550 ms, subtitle 460/470 ms, CTA group 620/450 ms, scroll hint 780/420 ms
-(start/duration). The maximum displacement is 11 px on H1; other groups use 5–7 px.
-Do not animate header-inner/hero-copy along with their children. Other pages keep
-the existing immediate 320 ms header fade. Focus or pointer interaction finishes
-the Hero entrance immediately. Pagehide/reduced motion restore CSS; bfcache resume
-does not replay it. There are no entrance timers or hidden SSR styles.
+The homepage Hero uses a CSS rise from first paint with fully opaque content.
+Eyebrow, H1, subtitle, actions and scroll hint start 60 ms apart, move 6 px
+(11 px for H1) and settle over 460 ms with `cubic-bezier(0.4, 0, 0.2, 1)`.
+The Header stays visible and stationary. An incoming cross-document transition
+suppresses the Hero entrance before first paint. Reduced motion disables both.
 
 Only the scroll hint's Phosphor arrow pulses 0→3→0 px and 0.7→1→0.7 opacity every
-2.6 s after its entrance. IntersectionObserver pauses it outside Hero; pagehide or
+2.6 s. IntersectionObserver pauses it outside Hero; pagehide or
 a hidden document pauses it too. Reduced motion disables it. Text/anchor stay still,
 and the existing narrow-screen hiding rule remains.
 
 Native same-origin cross-document navigation opts into a 180 ms root crossfade
-only under prefers-reduced-motion: no-preference. There is no ClientRouter or
+only under prefers-reduced-motion: no-preference. The incoming sticky Header is
+its own snapshot and stays above the fade. There is no ClientRouter or
 navigation interception. Unsupported browsers navigate normally. This follows
 the [native View Transition contract](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition).
 Theme changes separately use `document.startViewTransition` and a native 420 ms

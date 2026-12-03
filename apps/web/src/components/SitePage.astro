@@ -10,6 +10,7 @@ import ProductDirectory from './ProductDirectory.astro';
 import Search from './Search.astro';
 import Statistics from './Statistics.astro';
 import MarkdownBody from './MarkdownBody.astro';
+import { renderMarkdown } from '../lib/publication/markdown';
 import { words, localized, type Locale } from '../lib/i18n';
 import { publication } from '../lib/publication/snapshot';
 import aboutZh from '../content/chrome/about.zh.md?raw';
@@ -40,10 +41,10 @@ const information = {
   contribute: { zh: contributeZh, en: contributeEn },
   legal: { zh: legalZh, en: legalEn },
 };
-const body =
+const rendered =
   page === 'about' || page === 'contribute' || page === 'legal'
-    ? information[page][locale]
-    : '';
+    ? await renderMarkdown(information[page][locale])
+    : undefined;
 const title =
   page === 'home'
     ? t.subtitle
@@ -73,6 +74,7 @@ const title =
                 : title}
   locale={locale}
   home={page === 'home'}
+  hasMath={rendered?.hasMath}
   searchIndex={page === 'about' || page === 'contribute'}
 >
   {
@@ -167,7 +169,7 @@ const title =
         <>
           <span {...stylex.attrs(s.eyebrow)}>{page}</span>
           <h1>{title}</h1>
-          <MarkdownBody source={body} />
+          {rendered && <MarkdownBody rendered={rendered} />}
         </>
       </article>
     )

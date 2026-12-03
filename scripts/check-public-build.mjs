@@ -44,6 +44,8 @@ const pageDocument = (path) =>
   new JSDOM(read(path === '/' ? 'index.html' : `${path.slice(1)}index.html`))
     .window.document;
 for (const file of [
+  '_headers',
+  'licenses/TuneShape-MIT.txt',
   'favicon.svg',
   'favicon-32.png',
   'favicon.ico',
@@ -94,6 +96,42 @@ const aliases = [
 allPaths.push(...aliases.map((path) => '/en' + path));
 for (const path of allPaths) {
   const doc = pageDocument(path);
+  const css = Array.from(doc.head.querySelectorAll('link[rel=stylesheet]'))
+    .map((link) => read(link.getAttribute('href').slice(1)))
+    .join('\n');
+  const home = path === '/' || path === '/en/';
+  const preloads = Array.from(doc.head.querySelectorAll('link[as=font]'));
+  assert.deepEqual(
+    preloads.map((link) => link.getAttribute('href').split('.')[0]),
+    [
+      '/_astro/ibm-plex-sans-latin-wght-normal',
+      ...(home ? ['/_astro/ibm-plex-mono-latin-400-normal'] : []),
+    ],
+    `Critical fonts: ${path}`,
+  );
+  for (const link of preloads) {
+    const href = link.getAttribute('href');
+    assert.equal(link.rel, 'preload');
+    assert.equal(link.type, 'font/woff2');
+    assert.equal(link.crossOrigin, '');
+    assert(css.includes(`url(${href})`) && existsSync(`${out}${href}`));
+  }
+  const katex = doc.head.querySelector('style[data-katex]');
+  assert.equal(Boolean(katex), Boolean(doc.querySelector('.katex')), path);
+  assert(!css.includes('KaTeX_'), `Global KaTeX CSS: ${path}`);
+  if (katex) {
+    const fonts = [
+      ...katex.textContent.matchAll(/url\((\/_astro\/[^)]+\.woff2)\)/g),
+    ];
+    assert(katex.textContent.includes('.katex-mathml'));
+    assert(
+      fonts.length && fonts.every(([, href]) => existsSync(`${out}${href}`)),
+    );
+  }
+  if (path === '/notes/go/fixture-note/') {
+    assert(doc.querySelector('.katex-mathml math'));
+    assert(doc.querySelector('.katex-error')?.textContent.includes('\\frac{'));
+  }
   assert(
     doc.querySelector(
       'link[rel=icon][href="/favicon.svg"][type="image/svg+xml"]',
@@ -152,11 +190,38 @@ for (const path of allPaths) {
   );
   assert.equal(doc.querySelectorAll('h1').length, 1, `One H1: ${path}`);
   assert(doc.querySelector('a.skip-link[href="#main"]'));
-  const dock = doc.querySelector('[data-scroll-dock]');
-  assert(dock?.hasAttribute('hidden') && dock.hasAttribute('inert'));
-  assert.equal(dock.getAttribute('aria-label'), words[localeOf(path)].scrollUp);
-  assert(dock.querySelector('svg[aria-hidden="true"] [data-scroll-progress]'));
-  assert(!doc.querySelector('[data-back-top]'));
+  const gauge = doc.querySelector('[data-scroll-gauge]');
+  assert(gauge?.hasAttribute('hidden'));
+  assert.equal(
+    gauge.getAttribute('aria-label'),
+    words[localeOf(path)].scrollProgress,
+  );
+  assert.equal(gauge.getAttribute('role'), 'slider');
+  assert.equal(gauge.getAttribute('aria-orientation'), 'vertical');
+  assert(gauge.querySelector('.vertical-gauge-track .vertical-gauge-percent'));
+  assert(
+    !doc.querySelector('[data-scroll-dock], [data-back-top], .mobile-toc'),
+  );
+  const rail = doc.querySelector('[data-reading-rail]');
+  const capsule = doc.querySelector('[data-reading-progress]');
+  const headings = Array.from(
+    doc.querySelectorAll('[data-reading-body] :is(h2, h3)[id]'),
+  );
+  assert.equal(Boolean(rail), headings.length > 0);
+  assert.equal(Boolean(capsule), headings.length > 0);
+  if (rail && capsule) {
+    assert(
+      capsule.hasAttribute('hidden') && capsule.querySelector('nav[inert]'),
+    );
+    const anchors = headings.map(({ id }) => '#' + encodeURIComponent(id));
+    for (const navigation of [rail, capsule])
+      assert.deepEqual(
+        Array.from(navigation.querySelectorAll('a'), (link) =>
+          link.getAttribute('href'),
+        ),
+        anchors,
+      );
+  }
   assert(!doc.querySelector('script[src*="api-client"], iframe, astro-island'));
   assert.equal(
     doc.querySelector('[data-language-link]')?.getAttribute('href'),

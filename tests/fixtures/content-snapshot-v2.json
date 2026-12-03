@@ -86,7 +86,7 @@
       "title": "记录一次 channel 阻塞排查",
       "slug": "fixture-note",
       "summary": "用最小复现缩小问题：区分发送端等待、接收端退出和关闭时机。",
-      "bodyMarkdown": "## 先记录现象\n\n任务退出后，发送端仍在等待。\n\n## 保留一个最小复现\n\n```sh\ngo test -run TestCancellation -count=1\n```\n\n不要只观察成功路径，也检查取消和提前返回。",
+      "bodyMarkdown": "## 先记录现象\n\n任务退出后，发送端仍在等待。\n\n## 保留一个最小复现\n\n```sh\ngo test -run TestCancellation -count=1\n```\n\n不要只观察成功路径，也检查取消和提前返回。\n\n公式示例 $E=mc^2$。\n\n$$\n\\frac{\n$$",
       "authorId": 2,
       "language": "zh-CN",
       "featured": false,

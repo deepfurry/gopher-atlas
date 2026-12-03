@@ -6,6 +6,7 @@ import { words, localized, type Locale } from '../lib/i18n';
 import ContentList from './ContentList.astro';
 import MarkdownBody from './MarkdownBody.astro';
 import type { Publication } from '../lib/publication/indexes';
+import { renderMarkdown } from '../lib/publication/markdown';
 import { collectionText, type CollectionPage } from '../lib/publication/routes';
 interface Props {
   page: CollectionPage;
@@ -15,6 +16,7 @@ interface Props {
 const { page, publication, locale = 'zh' } = Astro.props;
 const t = words[locale];
 const { author } = page;
+const bio = author ? await renderMarkdown(author.bioMarkdown) : undefined;
 const text = collectionText(page, locale);
 ---
 
@@ -23,6 +25,7 @@ const text = collectionText(page, locale);
   description={text.description}
   canonical={page.path}
   locale={locale}
+  hasMath={bio?.hasMath}
 >
   <div {...stylex.attrs(s.collection)}>
     <header {...stylex.attrs(s.pageHeading)}>
@@ -45,7 +48,7 @@ const text = collectionText(page, locale);
       {
         author && (
           <>
-            <MarkdownBody source={author.bioMarkdown} />
+            {bio && <MarkdownBody rendered={bio} />}
             {author.websiteUrl && (
               <a href={author.websiteUrl} rel="noopener noreferrer">
                 {t.authorWebsite}

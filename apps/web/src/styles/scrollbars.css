@@ -7,7 +7,12 @@ html::-webkit-scrollbar {
 }
 
 /* Content scrollports remain discoverable, including generated safe Markdown. */
-:where(.public-select [role='listbox'], .markdown pre, .table-scroll, .toc) {
+:where(
+  .public-select [role='listbox'],
+  .markdown pre,
+  .table-scroll,
+  .rail-toc-scroll
+) {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
@@ -15,7 +20,7 @@ html::-webkit-scrollbar {
   .public-select [role='listbox'],
   .markdown pre,
   .table-scroll,
-  .toc
+  .rail-toc-scroll
 )::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -24,7 +29,7 @@ html::-webkit-scrollbar {
   .public-select [role='listbox'],
   .markdown pre,
   .table-scroll,
-  .toc
+  .rail-toc-scroll
 )::-webkit-scrollbar-track {
   background: transparent;
 }
@@ -32,7 +37,7 @@ html::-webkit-scrollbar {
   .public-select [role='listbox'],
   .markdown pre,
   .table-scroll,
-  .toc
+  .rail-toc-scroll
 )::-webkit-scrollbar-thumb {
   background: var(--line-strong);
   border-radius: 6px;

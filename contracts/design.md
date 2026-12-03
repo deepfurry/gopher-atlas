@@ -38,9 +38,13 @@ published data, route, safety and editorial semantics stay unchanged.
 - Note groups and Topics are text directories. Groups keep four-item pagination
   and full-group links. Topics render one ordered list, marking its leading
   recommendedCount entries without duplicating them.
-- Reading uses a 740 px body with no outer card, 17 px / 1.85 type, 13–14 px code,
-  32–46 px H1 and a 210 px sticky TOC. Below 1100 px TOC is collapsible. Group
-  access lives at the heading and previous/next/group links at the end.
+- Note, Curated and compatibility Post details and their Header use a fluid
+  shell with 32–64 px desktop gutters. At 1060 px and above, chapter navigation
+  occupies a 240–300 px sticky left rail with a 32–48 px gap. The article heading,
+  Markdown and end matter share one left edge. Keep prose measured and let code,
+  figures, tables and math use the full body width. Keep 17 px / 1.85 reading
+  type, 13–14 px code and 32–46 px H1. Narrow screens use one column and the
+  fixed bottom chapter capsule. Group access remains at the heading and end.
 - StyleX definitions live in ordinary TS modules, consumed by static Astro
   templates. Preserve global CSS for reset/fonts, tokens, safe Markdown/Shiki and
   DOM-driven states. Public has no Tailwind or hydrated React runtime. Do not
@@ -55,23 +59,26 @@ published data, route, safety and editorial semantics stay unchanged.
   outline. Five primary nav links, theme/locale entrances and two Hero CTAs use B
   rounded corner brackets as their sole focus indicator. GitHub frames its text
   inside one link, leaving the arrow outside; brand and other links do not opt in.
-- ScrollDock replaces Back to Top: 48 px square, 10 px corners, 3.5 px progress
-  stroke, Phosphor arrow and existing theme tokens. Click scrolls up 25% of the
-  total scrollable distance. Hide when that distance is <=320 px or scrollY <=72.
-  Honor safe areas and reserve separate space above it for Toast. Only hide the
-  document scrollbar visually; native wheel/touch/keyboard scrolling stays intact.
-  Internal listboxes, code, tables and TOCs use thin, visible scrollbars.
-- Motion mini enhances initial header/Hero copy and user-driven list, Select and
-  ScrollDock changes. Interaction transitions last 160–200 ms and move 0–4 px;
-  homepage sibling groups enter over 1.2 s (up to 550 ms / 11 px per group), with
-  no simultaneous parent entrance. Only the scroll hint arrow pulses 3 px / 2.6 s
-  after entrance, paused outside Hero and disabled for reduced motion. Apply new state immediately, cancel
-  obsolete work and restore CSS when animation ends. Closing overlays become
+- Use a vertical window scroll gauge on scrollable pages, with a 6 px round
+  track, 44 px interaction width, 11 px Mono label and native scrolling.
+  It stays visible from 0% to 100%. Click seeks smoothly, drag tracks directly
+  and keyboard steps are 2.5% or 10%, with Home and End for the endpoints.
+  Show a fixed, morphing chapter capsule where an article has headings, using
+  the same H2/H3 state and scroll controller as the rail. Its menu and the rail
+  can scroll internally. Honor safe areas and keep feedback clear of the controls.
+  Internal listboxes, code, tables and TOCs retain thin, visible scrollbars.
+- CSS moves the homepage Hero's sibling groups into place from first paint, with
+  fully opaque copy and no Header movement. Motion mini handles user-driven list
+  and Select changes over 160–200 ms and 0–4 px. Only the scroll hint
+  arrow pulses 3 px / 2.6 s, paused outside the Hero and disabled for reduced
+  motion. Apply new state immediately, cancel obsolete work and restore CSS
+  when animation ends. Closing overlays become
   inert immediately. Content stays readable without JS; reduced motion settles
   active animations and skips new ones. Never add repeated scroll reveals.
-- Native same-origin cross-document View Transitions may crossfade for 180 ms
-  when motion is allowed; unsupported browsers keep ordinary navigation. No
-  ClientRouter, client route interception or replacement of history/scroll semantics.
+- Native same-origin cross-document View Transitions may crossfade the page for
+  180 ms when motion is allowed. The incoming Header stays above the fade, and
+  an incoming homepage skips its Hero entrance. Unsupported browsers keep
+  ordinary navigation. Client history and scroll semantics remain native.
 - Same-document theme changes may reveal the new theme from the button center
   for 420 ms. Scope snapshot animation/stacking overrides to the temporary theme
   transition marker; preserve cross-document fades. Unsupported APIs, reduced

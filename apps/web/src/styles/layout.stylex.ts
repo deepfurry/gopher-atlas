@@ -8,6 +8,13 @@ export const layout = stylex.create({
     marginInline: 'auto',
     '@media (max-width: 767px)': { width: 'calc(100% - 40px)' },
   },
+  readingShell: {
+    width: {
+      default: 'calc(100% - clamp(64px, 6.8vw, 128px))',
+      '@media (max-width: 767px)': 'calc(100% - 40px)',
+    },
+    marginInline: 'auto',
+  },
   main: {
     flexGrow: 1,
     minWidth: 0,

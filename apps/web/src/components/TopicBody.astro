@@ -7,17 +7,20 @@ import CuratedCard from './CuratedCard.astro';
 import PageHero from './PageHero.astro';
 import Share from './Share.astro';
 import type { Content } from '../lib/publication/types';
+import type { RenderedMarkdown } from '../lib/publication/markdown';
 import type { Publication } from '../lib/publication/indexes';
 import { words, localized, type Locale } from '../lib/i18n';
 interface Props {
   item: Extract<Content, { type: 'topic' }>;
   publication: Publication;
+  rendered: RenderedMarkdown;
   entries?: { position: number; title: string; content?: Content }[];
   locale?: Locale;
 }
 const {
     item,
     publication: p,
+    rendered,
     entries: previewEntries,
     locale = 'zh',
   } = Astro.props,
@@ -51,7 +54,7 @@ const entries = previewEntries ?? p.topicTargets.get(item.id) ?? [];
   class:list={['content-detail', stylex.attrs(s.topicGuide).class]}
   lang={item.language}
 >
-  <MarkdownBody source={item.bodyMarkdown} />
+  <MarkdownBody rendered={rendered} />
 </article>
 <section class="topic-entries">
   <header {...stylex.attrs(s.readingHeading)}>

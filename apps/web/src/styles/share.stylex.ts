@@ -19,12 +19,7 @@ export const share = stylex.create({
     flexShrink: 0,
     padding: 0,
     borderRadius: '50%',
-    borderWidth: 1,
-    borderStyle: 'solid',
-    borderColor: {
-      default: 'color-mix(in srgb, var(--text) 14%, transparent)',
-      ':hover': 'var(--line-strong)',
-    },
+    borderWidth: 0,
     color: { default: 'var(--text-soft)', ':hover': 'var(--text)' },
     backgroundColor: {
       default: 'color-mix(in srgb, var(--text) 6%, transparent)',
@@ -32,7 +27,7 @@ export const share = stylex.create({
     },
     textDecoration: 'none',
     cursor: 'pointer',
-    transitionProperty: 'color, background-color, border-color',
+    transitionProperty: 'color, background-color',
     transitionDuration: {
       default: '420ms',
       '@media (prefers-reduced-motion: reduce)': '0ms',

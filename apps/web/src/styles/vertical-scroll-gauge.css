@@ -1,0 +1,49 @@
+/* TuneShape vertical-scroll-gauge, adapted for the window and site tokens. */
+.vertical-scroll-gauge {
+  --gauge-track-size: clamp(42px, 9svh, 75px);
+  position: fixed;
+  inset-inline-end: calc(
+    clamp(4px, 1.6vw, 26px) + env(safe-area-inset-right, 0px)
+  );
+  inset-block-end: calc(23px + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  inline-size: 44px;
+  block-size: calc(var(--gauge-track-size) + 18px);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.vertical-scroll-gauge[data-dragging='true'] {
+  cursor: grabbing;
+}
+.vertical-gauge-track {
+  position: absolute;
+  inset: 9px auto 9px calc(50% - 3px);
+  inline-size: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.vertical-gauge-fill {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--gauge-position, 0%);
+  border-radius: inherit;
+  background: var(--accent-strong);
+}
+.vertical-gauge-percent {
+  position: absolute;
+  inset-inline-end: calc(100% + 8px);
+  inset-block-start: var(--gauge-position, 0%);
+  translate: 0 -50%;
+  color: var(--text);
+  font: 600 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.vertical-scroll-gauge:focus-visible {
+  outline: none;
+}
+.vertical-scroll-gauge:focus-visible .vertical-gauge-percent {
+  text-decoration: underline 2px var(--ring);
+  text-underline-offset: 3px;
+}

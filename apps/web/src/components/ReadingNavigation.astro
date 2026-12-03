@@ -1,0 +1,140 @@
+---
+import { words, type Locale } from '../lib/i18n';
+
+interface Props {
+  headings: { slug: string; text: string; depth: number }[];
+  locale: Locale;
+}
+const { headings, locale } = Astro.props;
+const t = words[locale];
+---
+
+<aside class="reading-rail" data-reading-rail data-pagefind-ignore>
+  <nav aria-labelledby="reading-rail-title">
+    <p id="reading-rail-title" class="rail-toc-title">
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        aria-hidden="true"
+      >
+        <path d="M2 4H14 M2 8H10 M2 12H12"></path>
+      </svg>
+      {t.toc}
+    </p>
+    <div class="rail-toc-scroll">
+      <div class="rail-toc-track">
+        <ol class="rail-toc-list">
+          {
+            headings.map((heading) => (
+              <li data-depth={heading.depth}>
+                <a href={'#' + encodeURIComponent(heading.slug)}>
+                  {heading.text}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <svg class="rail-toc-art" width="38" height="0" aria-hidden="true">
+          <defs>
+            <mask
+              id="reading-rail-path-mask"
+              maskUnits="userSpaceOnUse"
+              class="rail-toc-mask"
+            >
+              <rect width="100%" height="100%" fill="white"></rect>
+              <circle data-rail-gap r="5.4" fill="black"></circle>
+              {
+                headings.map(() => (
+                  <circle data-rail-node-gap r="4" fill="black" />
+                ))
+              }
+            </mask>
+            <mask
+              id="reading-rail-dot-mask"
+              maskUnits="userSpaceOnUse"
+              class="rail-toc-mask"
+            >
+              <rect width="100%" height="100%" fill="white"></rect>
+              <circle data-rail-gap r="5.4" fill="black"></circle>
+            </mask>
+          </defs>
+          <g mask="url(#reading-rail-path-mask)">
+            <path class="rail-toc-unread" data-rail-path></path>
+            <path class="rail-toc-read" data-rail-path></path>
+          </g>
+          <g mask="url(#reading-rail-dot-mask)">
+            {
+              headings.map(() => (
+                <circle class="rail-toc-node" data-rail-node r="3.1" />
+              ))
+            }
+          </g>
+          <g class="rail-toc-plane" data-rail-plane>
+            <path d="M0 -8 L5.8 6 L0 3.2 L-5.8 6 Z M0 -8 L0 3.2"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<div
+  class="reading-progress"
+  data-reading-progress
+  data-pagefind-ignore
+  data-chapters-label={t.toc}
+  hidden
+>
+  <div class="reading-progress-surface">
+    <button
+      type="button"
+      class="reading-progress-pill"
+      aria-expanded="false"
+      aria-controls="reading-chapters"
+    >
+      <svg class="reading-progress-ring" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="ring-base" cx="12" cy="12" r="9.6"></circle>
+        <circle
+          class="ring-fill"
+          cx="12"
+          cy="12"
+          r="9.6"
+          pathLength="100"
+          stroke-dasharray="100"
+          stroke-dashoffset="100"></circle>
+      </svg>
+      <span class="reading-progress-label">
+        <span class="reading-progress-old-label" aria-hidden="true"></span>
+        <span class="reading-progress-current-label">{headings[0].text}</span>
+      </span>
+    </button>
+    <nav
+      id="reading-chapters"
+      class="reading-progress-menu"
+      aria-label={t.toc}
+      inert
+    >
+      <ol>
+        <li class="reading-progress-highlight" aria-hidden="true"></li>
+        {
+          headings.map((heading) => (
+            <li data-depth={heading.depth}>
+              <a href={'#' + encodeURIComponent(heading.slug)}>
+                <span class="reading-progress-dot" aria-hidden="true" />
+                <span>{heading.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+  <div class="reading-progress-measure" aria-hidden="true">
+    <div class="reading-progress-pill-size">
+      <span class="reading-progress-size-icon"></span>
+      <span class="reading-progress-size-label">{headings[0].text}</span>
+    </div>
+  </div>
+</div>

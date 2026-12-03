@@ -1,5 +1,21 @@
 # Changelog
 
+## Public reading layout and scroll interaction (2026-12-03)
+
+- Open article details into a fluid editorial layout with a sticky left chapter
+  rail, measured prose and room for wide code, tables and math.
+- Add the morphing bottom chapter capsule and replace the scroll dock with an
+  interactive vertical gauge. Both chapter surfaces share window scroll state.
+- Remove borders from the circular share controls.
+
+## Public font loading and visual stability (2026-12-03)
+
+- Preload variable IBM Plex Sans and the homepage's Plex Mono, and cache hashed
+  WOFF2 assets immutably.
+- Keep Hero text visible during its first-paint rise and the Header stable
+  during the native page crossfade.
+- Include KaTeX CSS only on pages with rendered formulas.
+
 ## Display-math validation (2026-10-26)
 
 - Avoid a false Setext H1 for an independent equation `=` inside closed display

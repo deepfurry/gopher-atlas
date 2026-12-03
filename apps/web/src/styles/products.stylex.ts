@@ -155,32 +155,6 @@ export const products = stylex.create({
   },
   author: { display: 'flex', alignItems: 'center', gap: 20 },
   directoryTitle: { fontSize: 22, fontWeight: 500, lineHeight: 1.5 },
-  readingGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 740px) 210px',
-    columnGap: 56,
-    alignItems: 'start',
-    maxWidth: 1006,
-    marginInline: 'auto',
-    '@media (max-width: 1100px)': {
-      gridTemplateColumns: 'minmax(0, 740px)',
-      maxWidth: 740,
-    },
-  },
-  noteHeading: {
-    maxWidth: 1006,
-    marginInline: 'auto',
-    paddingBottom: 36,
-    marginBottom: 36,
-    borderBottomWidth: 1,
-    borderBottomStyle: 'solid',
-    borderBottomColor: 'var(--line)',
-  },
-  noteEnd: {
-    maxWidth: 740,
-    marginLeft: 'max(0px, calc((100% - 1006px) / 2))',
-    '@media (max-width: 1100px)': { marginInline: 'auto' },
-  },
   neighbors: {
     marginTop: 48,
     borderTopWidth: 1,

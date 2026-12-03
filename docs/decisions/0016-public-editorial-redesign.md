@@ -65,8 +65,8 @@ the Header in its root snapshot.
 
 ## Reading layout and scroll interaction (2026-12-03)
 
-Use a fluid article shell with matching Header width, a measured prose column
-and full-width media and technical content. Put the sticky SVG chapter rail on
+Use a fluid article shell with matching Header width. Prose, captions, media
+and technical content use the full article column. Put the sticky SVG chapter rail on
 the left at desktop widths. Keep the fixed, spring-morphed chapter capsule at
 all widths, including under the breakpoint where the rail hides.
 

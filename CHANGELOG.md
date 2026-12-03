@@ -1,5 +1,9 @@
 # Changelog
 
+## Public article text width (2026-12-03)
+
+- Let article paragraphs and figure captions use the full reading column.
+
 ## Public reading layout and scroll interaction (2026-12-03)
 
 - Open article details into a fluid editorial layout with a sticky left chapter

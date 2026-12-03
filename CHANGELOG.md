@@ -2,7 +2,7 @@
 
 ## Public article text width (2026-12-03)
 
-- Let article paragraphs and figure captions use the full reading column.
+- Let article summaries, paragraphs and figure captions use the full reading column.
 
 ## Public reading layout and scroll interaction (2026-12-03)
 

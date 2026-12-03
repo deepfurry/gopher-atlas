@@ -10,6 +10,9 @@
 .reading-column > header h1 {
   max-inline-size: 34ch;
 }
+.reading-column > header > .lede {
+  max-width: none;
+}
 .reading-column .markdown :is(h2, h3, h4, h5, h6) {
   scroll-margin-top: 0;
 }

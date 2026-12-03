@@ -59,9 +59,9 @@ Featured column is 84 px; below 768 px it becomes a compact row above the articl
 Note, Curated and compatibility Post details share a fluid shell with the
 Header. At 1060 px and above a 240–300 px left TOC sticks at 96 px, with a
 32–48 px gap before the article. Heading, byline, tags, borderless circular share
-actions, body and end matter align to the article column. Prose uses a 72ch
-measure, or 42em for Chinese. Media, tables, code and display math use the full
-column. Narrow screens show the article in one column with a fixed bottom
+actions, body and end matter align to the article column. Paragraphs and captions
+use the same available width as media, tables, code and display math.
+Narrow screens show the article in one column with a fixed bottom
 capsule for chapters. Anchor offset is 96 px. Group links, shared safe
 Markdown/Shiki, copy controls, table overflow, footnotes and lazy Giscus remain.
 The same template serves private/no-store/noindex Draft Preview.

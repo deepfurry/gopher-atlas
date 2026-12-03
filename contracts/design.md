@@ -41,7 +41,7 @@ published data, route, safety and editorial semantics stay unchanged.
 - Note, Curated and compatibility Post details and their Header use a fluid
   shell with 32–64 px desktop gutters. At 1060 px and above, chapter navigation
   occupies a 240–300 px sticky left rail with a 32–48 px gap. The article heading,
-  Markdown and end matter share one left edge. Keep prose measured and let code,
+  Markdown and end matter share one left edge. Paragraphs, captions, code,
   figures, tables and math use the full body width. Keep 17 px / 1.85 reading
   type, 13–14 px code and 32–46 px H1. Narrow screens use one column and the
   fixed bottom chapter capsule. Group access remains at the heading and end.

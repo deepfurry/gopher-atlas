@@ -1,10 +1,6 @@
 .reading-column {
-  --reading-line: 72ch;
   min-inline-size: 0;
   overflow-wrap: anywhere;
-}
-.reading-column :is(.markdown, .lede):lang(zh) {
-  --reading-line: 42em;
 }
 .reading-column > header {
   padding-block-end: 32px;
@@ -14,21 +10,7 @@
 .reading-column > header h1 {
   max-inline-size: 34ch;
 }
-.reading-column .lede,
-.reading-column
-  .markdown
-  > :is(
-    p:not(:has(img, video, svg, .katex-display)),
-    ul,
-    ol,
-    blockquote,
-    dl,
-    .footnotes
-  ) {
-  max-inline-size: var(--reading-line);
-}
 .reading-column .markdown :is(h2, h3, h4, h5, h6) {
-  max-inline-size: 65ch;
   scroll-margin-top: 0;
 }
 .reading-column .cover-image {

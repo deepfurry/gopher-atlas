@@ -1,0 +1,23 @@
+---
+import { words, type Locale } from '../lib/i18n';
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<div
+  class="vertical-scroll-gauge"
+  data-scroll-gauge
+  role="slider"
+  tabindex="0"
+  aria-label={words[locale].scrollProgress}
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  aria-valuetext="0%"
+  aria-orientation="vertical"
+  hidden
+>
+  <span class="vertical-gauge-track" aria-hidden="true">
+    <span class="vertical-gauge-fill"></span>
+    <span class="vertical-gauge-percent">0%</span>
+  </span>
+</div>

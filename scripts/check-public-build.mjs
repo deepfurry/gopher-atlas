@@ -45,6 +45,7 @@ const pageDocument = (path) =>
     .window.document;
 for (const file of [
   '_headers',
+  'licenses/TuneShape-MIT.txt',
   'favicon.svg',
   'favicon-32.png',
   'favicon.ico',
@@ -189,11 +190,38 @@ for (const path of allPaths) {
   );
   assert.equal(doc.querySelectorAll('h1').length, 1, `One H1: ${path}`);
   assert(doc.querySelector('a.skip-link[href="#main"]'));
-  const dock = doc.querySelector('[data-scroll-dock]');
-  assert(dock?.hasAttribute('hidden') && dock.hasAttribute('inert'));
-  assert.equal(dock.getAttribute('aria-label'), words[localeOf(path)].scrollUp);
-  assert(dock.querySelector('svg[aria-hidden="true"] [data-scroll-progress]'));
-  assert(!doc.querySelector('[data-back-top]'));
+  const gauge = doc.querySelector('[data-scroll-gauge]');
+  assert(gauge?.hasAttribute('hidden'));
+  assert.equal(
+    gauge.getAttribute('aria-label'),
+    words[localeOf(path)].scrollProgress,
+  );
+  assert.equal(gauge.getAttribute('role'), 'slider');
+  assert.equal(gauge.getAttribute('aria-orientation'), 'vertical');
+  assert(gauge.querySelector('.vertical-gauge-track .vertical-gauge-percent'));
+  assert(
+    !doc.querySelector('[data-scroll-dock], [data-back-top], .mobile-toc'),
+  );
+  const rail = doc.querySelector('[data-reading-rail]');
+  const capsule = doc.querySelector('[data-reading-progress]');
+  const headings = Array.from(
+    doc.querySelectorAll('[data-reading-body] :is(h2, h3)[id]'),
+  );
+  assert.equal(Boolean(rail), headings.length > 0);
+  assert.equal(Boolean(capsule), headings.length > 0);
+  if (rail && capsule) {
+    assert(
+      capsule.hasAttribute('hidden') && capsule.querySelector('nav[inert]'),
+    );
+    const anchors = headings.map(({ id }) => '#' + encodeURIComponent(id));
+    for (const navigation of [rail, capsule])
+      assert.deepEqual(
+        Array.from(navigation.querySelectorAll('a'), (link) =>
+          link.getAttribute('href'),
+        ),
+        anchors,
+      );
+  }
   assert(!doc.querySelector('script[src*="api-client"], iframe, astro-island'));
   assert.equal(
     doc.querySelector('[data-language-link]')?.getAttribute('href'),

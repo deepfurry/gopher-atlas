@@ -4,6 +4,8 @@
 @import './reading.css';
 @import './motion.css';
 @import './scrollbars.css';
+@import './vertical-scroll-gauge.css';
+@import './reading-navigation.css';
 @font-face {
   font-family: 'IBM Plex Sans';
   font-style: normal;

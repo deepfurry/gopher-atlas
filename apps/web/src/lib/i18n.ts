@@ -118,7 +118,6 @@ export const words = {
     directory: '目录',
     topicGuide: '专题导读',
     readingOrder: '阅读顺序',
-    scrollUp: '向上滚动（总距离的 25%）',
     scrollProgress: '阅读进度',
     topicArticles: '专题文章',
     articlesIntro:
@@ -248,7 +247,6 @@ export const words = {
     directory: 'Directory',
     topicGuide: 'Topic introduction',
     readingOrder: 'Reading order',
-    scrollUp: 'Scroll up by 25% of the total distance',
     scrollProgress: 'Reading progress',
     topicArticles: 'Topic articles',
     articlesIntro:

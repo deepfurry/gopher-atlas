@@ -9,7 +9,7 @@ import {
 import Layout from '../layouts/Layout.astro';
 import * as stylex from '@stylexjs/stylex';
 import { layout as s } from '../styles/layout.stylex';
-import { products as r } from '../styles/products.stylex';
+import ReadingNavigation from './ReadingNavigation.astro';
 import MarkdownBody from './MarkdownBody.astro';
 import SourceMeta from './SourceMeta.astro';
 import TopicBody from './TopicBody.astro';
@@ -124,6 +124,7 @@ const contentFamily =
     (locale === 'zh' || bilingual)}
   noindex={Boolean(preview) || unavailable}
   hasMath={!unavailable && (rendered.hasMath || bio?.hasMath)}
+  reading={!unavailable && item.type !== 'topic'}
 >
   {
     preview && (
@@ -150,20 +151,12 @@ const contentFamily =
         locale={locale}
       />
     ) : (
-      <div class:list={{ 'note-detail': item.type === 'note' }}>
-        <article
-          class:list={[
-            'content-detail',
-            item.type !== 'note' && 'prose',
-            stylex.attrs(item.type !== 'note' && s.prose).class,
-          ]}
-        >
-          <header
-            class:list={[
-              'note-heading',
-              stylex.attrs(item.type === 'note' && r.noteHeading).class,
-            ]}
-          >
+      <article class="content-detail reading-article">
+        {headings.length > 0 && (
+          <ReadingNavigation headings={headings} locale={locale} />
+        )}
+        <div class="reading-column">
+          <header>
             {item.type === 'note' && (
               <nav
                 class="breadcrumb"
@@ -282,64 +275,32 @@ const contentFamily =
                 />
               )}
           </header>
-          <div
-            class:list={[
-              'reading-layout',
-              stylex.attrs(item.type === 'note' && r.readingGrid).class,
-            ]}
-          >
-            <div class="reading-body">
-              {cover && (
-                <img
-                  class="cover-image"
-                  src={cover.url}
-                  alt=""
-                  width={cover.width}
-                  height={cover.height}
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                />
-              )}
-              {item.type === 'curated_article' && (
-                <>
-                  <SourceMeta payload={item.payload} locale={locale} />
-                  <h2>{t.rationale}</h2>
-                </>
-              )}
-              {item.type === 'note' && headings.length > 0 && (
-                <details class="mobile-toc" data-pagefind-ignore>
-                  <summary>{t.toc}</summary>
-                  <ul>
-                    {headings.map((h) => (
-                      <li>
-                        <a href={`#${h.slug}`}>{h.text}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              <div
-                class="markdown"
-                lang={item.language}
-                set:html={rendered.code}
+          <div class="reading-body">
+            {cover && (
+              <img
+                class="cover-image"
+                src={cover.url}
+                alt=""
+                width={cover.width}
+                height={cover.height}
+                decoding="async"
+                referrerpolicy="no-referrer"
               />
-            </div>
-            {item.type === 'note' && headings.length > 0 && (
-              <aside class="toc" data-pagefind-ignore>
-                <nav aria-label={t.toc}>
-                  <p>{t.toc}</p>
-                  <ul>
-                    {headings.map((h) => (
-                      <li class:list={{ nested: h.depth === 3 }}>
-                        <a href={`#${h.slug}`}>{h.text}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </aside>
             )}
+            {item.type === 'curated_article' && (
+              <>
+                <SourceMeta payload={item.payload} locale={locale} />
+                <h2>{t.rationale}</h2>
+              </>
+            )}
+            <div
+              class="markdown"
+              data-reading-body
+              lang={item.language}
+              set:html={rendered.code}
+            />
           </div>
-          <div {...stylex.attrs(item.type === 'note' && r.noteEnd)}>
+          <div>
             {item.type === 'note' && (
               <>
                 <NoteNavigation item={item} group={group} locale={locale} />
@@ -360,8 +321,8 @@ const contentFamily =
               {bio && <MarkdownBody rendered={bio} />}
             </aside>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     )
   }
 </Layout>

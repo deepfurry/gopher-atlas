@@ -63,6 +63,12 @@ Regular SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core) 2.1.1
 are compiled into HTML; [MIT license](../apps/web/public/licenses/Phosphor-MIT.txt)
 ships with the site. Motion 14.1.0 and StyleX 0.19.1 retain package MIT notices.
 
+The vertical gauge adapts the [TuneShape source](https://github.com/gofurry/TuneShape/tree/06c1fd3bddf8ff0eddd1b443dc295d0fc9ec71ca/effects).
+The rail and chapter capsule adapt the user-supplied TuneShape Rail TOC and
+Scroll Progress Prompt Project exports. All three retain the TuneShape
+contributors' [MIT notice](../apps/web/public/licenses/TuneShape-MIT.txt),
+distributed at `/licenses/TuneShape-MIT.txt`.
+
 The monochrome Bluesky sharing mark comes from
 [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/bluesky.svg),
 whose icon data uses [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md).

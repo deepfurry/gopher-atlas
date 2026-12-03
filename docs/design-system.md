@@ -56,17 +56,21 @@ More Tags controls reserve no space; other shared action groups are unchanged.
 Topic reading headings and counts share a wrapping baseline row. The number/
 Featured column is 84 px; below 768 px it becomes a compact row above the article.
 
-Note bodies are 740 px with a 210 px sticky TOC at 104 px from the viewport top;
-below 1100 px the TOC becomes collapsible. Anchor offset is 96 px. Header group
-links and end-of-article previous/next/group links replace the floating toolbar.
-Shared safe Markdown/Shiki, copy controls, table overflow, footnotes and lazy
-Giscus remain. The same template serves private/no-store/noindex Draft Preview.
+Note, Curated and compatibility Post details share a fluid shell with the
+Header. At 1060 px and above a 240–300 px left TOC sticks at 96 px, with a
+32–48 px gap before the article. Heading, byline, tags, borderless circular share
+actions, body and end matter align to the article column. Prose uses a 72ch
+measure, or 42em for Chinese. Media, tables, code and display math use the full
+column. Narrow screens show the article in one column with a fixed bottom
+capsule for chapters. Anchor offset is 96 px. Group links, shared safe
+Markdown/Shiki, copy controls, table overflow, footnotes and lazy Giscus remain.
+The same template serves private/no-store/noindex Draft Preview.
 
 Search, author/tag directories, collections, About/Contribute and 404 use this
 type/grid system. Locale aliases preserve authored Markdown, canonical routes
 and query/fragment navigation. Post compatibility remains outside normal discovery.
 Motion mini uses independent scopes for each operated region: Curated results,
-each Note group, Pagefind results/status, each Select and ScrollDock. DOM state
+each Note group, Pagefind results/status and each Select. DOM state
 changes immediately; a new operation cancels old animation work and restores its
 inline opacity/transform. Curated/Search results enter for 200 ms / 4 px; only appended Pagefind
 rows animate on load-more. Unchanged filter results do not reanimate. Select opens
@@ -132,26 +136,31 @@ the fixed-black Hero/header override). They expand 2 px without changing text or
 layout, enter in 180 ms and leave in 140 ms. Keyboard focus uses these corners
 instead of a second outer outline; pointer hover is restricted to fine hover
 devices. Reduced motion has no transition. Preserve aria-current underlining;
-brand, footer, content links and ScrollDock do not opt in. GitHub's single anchor
-wraps text corners and an external arrow: the arrow stays outside the corners.
+brand, footer, content links and the gauge keep their own focus styling.
+GitHub's single anchor wraps the text corners and the arrow outside them.
 Theme/locale use an internal corner span activated by the whole control's hover
 or focus-visible, with no second outline. Theme keeps its 44 px hit target; locale
 adds hit padding offset by margin, preserving navigation spacing.
 
-ScrollDock.astro and scroll-dock.stylex.ts render a 48×48 px button, 10 px corners
-and a static SVG rounded-square track with a 3.5 px progress stroke. Its TS
-controller follows GoFurry Card's ScrollDock distance semantics: progress is
-scrollY / (scrollHeight - innerHeight), clamped to 0–1; click subtracts 25% of that
-total range. A passive scroll listener batches updates with requestAnimationFrame,
-and ResizeObserver handles result changes, images and comments changing page height.
-Short ranges (<=320 px) and the first 72 px hide the dock; hidden controls are inert.
-The translated accessible name includes progress. Motion handles show/hide only;
-scrolling remains browser-native and reduced motion uses instant scrolling.
+The vertical gauge uses a 6 px track with height `clamp(42px, 9svh, 75px)`.
+Motion follows the window position with stiffness 300, damping 36 and mass 0.6.
+A 44 px slider area supports click, drag and keyboard. Gauge and capsule report
+the same fraction of total document travel. One controller samples native window
+scroll once per frame and refreshes chapter offsets after resize, font loading
+and body changes. User input can interrupt a smooth seek.
+
+The rail uses the actual rendered H2/H3 link heights to draw its SVG path.
+The bottom capsule springs its shell width, height and radius between the pill
+and menu sizes. A hidden pill measures each active title against a viewport
+limit, and the menu lays out at its own fixed width. The title layers fade
+independently of the clipping shell. Pointer, touch and keyboard can open the menu. Escape and
+chapter selection close it. Both navigation surfaces keep their active chapter
+visible inside their own scrollports. Reduced motion snaps controls and seeks.
 
 scrollbars.css hides only the document scrollbar chrome. Internal listbox, code,
-table and TOC scrollports use thin semantic-color thumbs. Dock offsets include
-mobile safe areas; Toast sits above the dock at 84 px plus the bottom safe area.
-Hover remains 180 ms. No body overflow lock, custom wheel handling or scroll library.
+table and TOC scrollports use thin semantic-color thumbs. Fixed controls include
+mobile safe areas and the Toast clears their interactive area. Wheel and touch
+keep their native scrolling behavior.
 
 Public Statistics charts share SVG plot width, a padded vertical scale, gridlines,
 selection markers and the `chart.ts` Tooltip/controller. Accessible names use ARIA

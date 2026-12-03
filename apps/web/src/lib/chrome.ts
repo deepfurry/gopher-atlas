@@ -31,34 +31,6 @@ export function mountChrome() {
       link.setAttribute('aria-label', heading.textContent || '#');
       heading.append(link);
     });
-  if ('IntersectionObserver' in window) {
-    const links = [
-      ...document.querySelectorAll<HTMLAnchorElement>(
-        '.toc a[href^="#"], .mobile-toc a[href^="#"]',
-      ),
-    ];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting)
-            links.forEach((link) =>
-              link.setAttribute(
-                'aria-current',
-                String(
-                  decodeURIComponent(link.hash.slice(1)) === entry.target.id,
-                ),
-              ),
-            );
-      },
-      { rootMargin: '-96px 0px -55% 0px' },
-    );
-    links.forEach((link) => {
-      const heading = document.getElementById(
-        decodeURIComponent(link.hash.slice(1)),
-      );
-      if (heading) observer.observe(heading);
-    });
-  }
   const themeButton = document.querySelector<HTMLButtonElement>(
     '[data-theme-toggle]',
   );

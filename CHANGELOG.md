@@ -1,5 +1,13 @@
 # Changelog
 
+## Public reading layout and scroll interaction (2026-12-03)
+
+- Open article details into a fluid editorial layout with a sticky left chapter
+  rail, measured prose and room for wide code, tables and math.
+- Add the morphing bottom chapter capsule and replace the scroll dock with an
+  interactive vertical gauge. Both chapter surfaces share window scroll state.
+- Remove borders from the circular share controls.
+
 ## Public font loading and visual stability (2026-12-03)
 
 - Preload variable IBM Plex Sans and the homepage's Plex Mono, and cache hashed

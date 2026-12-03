@@ -6,7 +6,7 @@ import katexStyles from 'katex/dist/katex.min.css?inline';
 import * as stylex from '@stylexjs/stylex';
 import { layout as s } from '../styles/layout.stylex';
 import Icon from '../components/Icon.astro';
-import ScrollDock from '../components/ScrollDock.astro';
+import VerticalScrollGauge from '../components/VerticalScrollGauge.astro';
 import { copyrightYears } from '../lib/copyright';
 import {
   words,
@@ -34,6 +34,7 @@ interface Props {
   noindex?: boolean;
   home?: boolean;
   hasMath?: boolean;
+  reading?: boolean;
 }
 const {
   title,
@@ -55,6 +56,7 @@ const {
   noindex = false,
   home = false,
   hasMath = false,
+  reading = false,
 } = Astro.props;
 const t = words[locale],
   canonical = new URL(path, Astro.site);
@@ -232,7 +234,7 @@ const year = new Date().getFullYear();
       <div
         class:list={[
           'header-inner',
-          stylex.attrs(s.shell, s.headerInner).class,
+          stylex.attrs(reading ? s.readingShell : s.shell, s.headerInner).class,
         ]}
       >
         <a
@@ -327,7 +329,10 @@ const year = new Date().getFullYear();
       tabindex="-1"
       class:list={[
         'page-shell',
-        stylex.attrs(home ? s.homeMain : s.shell, !home && s.main).class,
+        stylex.attrs(
+          home ? s.homeMain : reading ? s.readingShell : s.shell,
+          !home && s.main,
+        ).class,
       ]}
       data-pagefind-body={searchIndex ? '' : undefined}
       data-pagefind-ignore={searchIndex ? undefined : 'all'}
@@ -335,7 +340,7 @@ const year = new Date().getFullYear();
       <slot />
     </main>
     <footer class:list={['site-footer', stylex.attrs(s.footer).class]}>
-      <div {...stylex.attrs(s.shell, s.footerInner)}>
+      <div {...stylex.attrs(reading ? s.readingShell : s.shell, s.footerInner)}>
         <p {...stylex.attrs(s.mono)}>
           © {copyrightYears(year)} DeepFurry &amp; LibreCosta
         </p>
@@ -353,7 +358,7 @@ const year = new Date().getFullYear();
         </nav>
       </div>
     </footer>
-    <ScrollDock locale={locale} />
+    <VerticalScrollGauge locale={locale} />
     <p class="public-toast" role="status" aria-live="polite" data-toast></p>
     <script>
       import { mountChrome } from '../lib/chrome';
@@ -361,6 +366,8 @@ const year = new Date().getFullYear();
       if (import.meta.env.DEV) import('virtual:stylex:css-only');
       import { mountHeroScrollHint } from '../lib/motion';
       mountHeroScrollHint();
+      import { mountReadingInteractions } from '../lib/reading-interactions';
+      mountReadingInteractions();
     </script>
   </body>
 </html>
